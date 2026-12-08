@@ -1,0 +1,49 @@
+\section{Escopo de Pesquisa}
+
+\subsection{Premissas}
+
+Para o desenvolvimento da pesquisa, serão consideradas as seguintes premissas:
+
+\begin{itemize}
+    \item O conjunto de dados multicâmera de ações de estudantes \cite{lopes2026dataset} e os modelos já treinados sobre ele (RT-DETR, ByteTrack e MViTv2-S) estão disponíveis para uso na pesquisa.
+
+    \item A aprovação ética que cobre o conjunto de dados se estende ao seu uso nesta pesquisa, ou será obtida emenda ou novo parecer antes da execução dos experimentos. \pendente{confirmar com o CEP}
+
+    \item Uma rede privativa 5G-Advanced e um servidor \ac{MEC} com \ac{GPU} estarão disponíveis para os experimentos, seja por aquisição prevista no projeto, seja como contrapartida da infraestrutura do Inatel.
+
+    \item O atacante considerado tem acesso à rede e ao caminho de aplicação entre a sala, o servidor de borda, o \ac{DT} e o professor, mas não compromete fisicamente o servidor \ac{MEC} nem as câmeras.
+
+    \item O vídeo do conjunto de dados, reproduzido pela cadeia completa de captura, transmissão e inferência, representa de forma adequada o fluxo de uma aula ao vivo para fins de medição de latência e de injeção de ataques.
+\end{itemize}
+
+\subsection{Exclusões}
+
+Não fazem parte do escopo principal desta pesquisa:
+
+\begin{itemize}
+    \item Execução da inferência dentro da câmera ou em dispositivos embarcados junto a ela, tratada como trabalho futuro.
+
+    \item Novas gravações com estudantes, salvo se a reprodução do conjunto de dados se mostrar insuficiente, caso em que haverá submissão prévia ao \ac{CEP}.
+
+    \item Melhoria da acurácia dos modelos de reconhecimento de ações, já tratada nos trabalhos anteriores da autora \cite{lopes2026dataset}.
+
+    \item Avaliação pedagógica do uso do \ac{DT} por professores ou estudos com usuários.
+
+    \item Ataques adversariais ao modelo de visão computacional e comprometimento físico dos equipamentos.
+
+    \item Experimentos em rede \ac{6G} e em outros níveis de ensino, considerados como horizonte de aplicação e trabalho futuro.
+\end{itemize}
+
+\subsection{Limitações}
+
+Entre as limitações previstas para esta pesquisa, destacam-se:
+
+\begin{itemize}
+    \item Os experimentos serão realizados em uma única sala de aula, de ensino superior, e os resultados estarão associados à disposição das câmeras e às classes de comportamento do conjunto de dados utilizado.
+
+    \item As medições de latência e de desempenho estarão associadas à configuração específica da rede privativa 5G-Advanced e do servidor \ac{MEC} utilizados.
+
+    \item A eficácia dos mecanismos de segurança será válida para os cenários de ataque definidos no modelo de ameaças, e não para qualquer ataque possível.
+
+    \item O uso de vídeo gravado, em vez de turmas ao vivo, não reproduz variações de comportamento e de iluminação que ocorram fora das condições registradas no conjunto de dados.
+\end{itemize}

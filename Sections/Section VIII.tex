@@ -1,0 +1,49 @@
+\section{Riscos e Estratégias de Mitigação}
+
+O desenvolvimento da pesquisa envolve riscos associados à aprovação ética, à aquisição e à compatibilidade dos equipamentos, à medição da latência e ao próprio resultado da comparação entre as configurações. Para reduzir o impacto desses fatores sobre a execução do projeto, serão adotadas estratégias de mitigação específicas, conforme apresentado na Tabela~\ref{tab:riscos}.
+
+\begin{table}[!ht]
+\centering
+\caption{Principais riscos da pesquisa e respectivas estratégias de mitigação.}
+\label{tab:riscos}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{5.2cm} p{7.2cm}}
+\hline
+\rowcolor{blue!70!black}
+\color{white}\textbf{Risco} &
+\color{white}\textbf{Estratégia de Mitigação} \\
+\hline
+
+A aprovação ética existente não cobrir o uso do conjunto de dados nesta pesquisa
+&
+Consultar o \ac{CEP} no primeiro mês e, se necessário, submeter emenda em paralelo à revisão da literatura, que não depende dos dados.
+\\
+
+Atraso na aquisição dos equipamentos ou incompatibilidade entre câmeras e modem 5G, já observada em teste anterior com câmera 5G
+&
+Iniciar a cotação no segundo mês, validar a compatibilidade com a rede antes da compra e, se necessário, usar câmeras IP conectadas por modem/CPE externo. Como contingência, utilizar a infraestrutura de rede do Inatel como contrapartida institucional.
+\\
+
+Imprecisão na medição da latência fim a fim por falta de sincronização dos relógios
+&
+Usar servidor de tempo dedicado, registrar o erro de sincronização em cada execução e descartar execuções em que ele ultrapasse uma fração definida da latência medida.
+\\
+
+Disponibilidade limitada da rede privativa compartilhada com outros projetos
+&
+Agendar janelas exclusivas para os experimentos e registrar as condições de rede em cada execução.
+\\
+
+Os mecanismos de segurança não atenderem aos limites de latência ou de fidelidade
+&
+Tratar esse desfecho como resultado válido da pesquisa, que corrobora H2 ou caracteriza as condições em que a proteção é viável, e quantificar o custo de cada mecanismo isoladamente.
+\\
+
+Atrasos na integração do \ac{DT} em Unity
+&
+Priorizar uma versão mínima do \ac{DT}, com representação da turma e um único comando de retorno, e acrescentar detalhamento visual somente após a validação dos experimentos.
+\\
+
+\hline
+\end{tabular}
+\end{table}

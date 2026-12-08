@@ -1,0 +1,13 @@
+\section{Hipóteses}
+
+A pesquisa será conduzida com base nas seguintes hipóteses:
+
+\begin{itemize}
+    \item \textbf{H1 (principal):} Uma arquitetura que combina autenticação das mensagens geradas no servidor de borda, com proteção contra reenvio, autenticação mútua dos dispositivos, controle de acesso por papel ao \ac{DT} e autenticação dos comandos do professor detecta e rejeita todas as mensagens adulteradas, reenviadas ou forjadas e todos os acessos e comandos não autorizados nos cenários de ataque definidos, mantendo a perda de fidelidade do estado representado no \ac{DT} em até 3 pontos percentuais de macro-F1 e a latência fim a fim igual ou inferior à da arquitetura atual baseada em servidor.
+
+    \item \textbf{H2 (alternativa):} Os requisitos de segurança e de fidelidade são atendidos, mas a autenticação aplicada individualmente a cada mensagem eleva a latência fim a fim acima da linha de base, e o limite de latência só é respeitado com autenticação agregada por lote de mensagens.
+\end{itemize}
+
+H1 será falseada se qualquer ataque do modelo de ameaças for aceito sem detecção, se a perda de macro-F1 ultrapassar 3 pontos percentuais ou se a latência fim a fim superar a da linha de base. H2 será falseada se a autenticação por mensagem já respeitar o limite de latência, o que corrobora H1, ou se nem a autenticação por lote o respeitar.
+
+Como a detecção de adulteração por autenticação criptográfica tende a ser completa por construção, o aporte empírico da pesquisa não está em demonstrar que a criptografia funciona, mas em medir o custo dessa proteção, em latência, processamento e fidelidade, em uma arquitetura real de sala de aula com \ac{DT}. Cada hipótese será verificada por meio das métricas e dos limites definidos na metodologia, sob o mesmo conjunto de teste e as mesmas condições de rede.

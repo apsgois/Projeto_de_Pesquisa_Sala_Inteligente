@@ -1,0 +1,76 @@
+\section{Metodologia}
+
+A metodologia será dividida em etapas sucessivas, cada uma vinculada a um objetivo específico: a caracterização da pesquisa, a especificação do modelo de ameaças, a medição da linha de base, a implementação da arquitetura proposta, os experimentos de segurança e de desempenho, a análise dos dados e os aspectos éticos.
+
+\subsection{Estratégia Metodológica}
+
+A pesquisa adota concepção quantitativa, pois todas as variáveis de resposta são métricas numéricas: latência, macro-F1 e taxas de detecção. É explicativa, com delineamento experimental em laboratório sobre ambiente real, porque a pergunta exige isolar o efeito de variáveis manipuladas (local da inferência, presença e modo dos mecanismos de segurança) sobre a segurança, a fidelidade e a latência. O método é hipotético-dedutivo: as hipóteses H1 e H2 têm critérios de falseamento definidos antes dos experimentos, a saber, a margem de 3 pontos percentuais de macro-F1 e a latência da linha de base.
+
+O experimento segue um delineamento fatorial com três fatores: local da inferência (servidor da arquitetura atual ou servidor \ac{MEC}); segurança (sem mecanismos, autenticação por mensagem ou autenticação por lote); e carga (de uma a quatro câmeras simultâneas). Cada condição será repetida em execuções independentes \pendente{definir número de repetições com o orientador}. As fases da pesquisa são: (F1) revisão sistematizada da literatura e modelo de ameaças; (F2) aquisição e montagem da bancada e medição da linha de base; (F3) implementação; (F4) experimentos de segurança; (F5) experimentos de desempenho; e (F6) análise e redação.
+
+\subsection{Modelo de Ameaças e Requisitos}
+
+O fluxo entre a sala, o servidor de borda, o \ac{DT} e o professor remoto será modelado de forma sistemática, identificando, para cada elemento e cada troca de mensagens, as ameaças à integridade, à autenticidade e ao controle de acesso \pendente{referência do método de modelagem de ameaças, ex.: STRIDE}. A identificação se apoiará nos princípios de confiança zero do \ac{NIST} \cite{rose2020zta}, nas ameaças e nos requisitos funcionais de segurança descritos para gêmeos digitais \cite{mun2025dtsec, jeremiah2024dt} e nos ataques recorrentes em protocolos de \ac{IoT} \cite{ferrag2017auth, wang2021mpinspector}. O resultado será uma lista de cenários de ataque e de requisitos, com os limites de fidelidade (3 pontos percentuais de macro-F1) e de latência (linha de base) que serão usados na verificação das hipóteses.
+
+\subsection{Linha de Base}
+
+A arquitetura atual baseada em servidor \cite{gois2026engagement} será reproduzida sobre o conjunto de teste do conjunto de dados multicâmera \cite{lopes2026dataset}, mantendo a divisão por dias já adotada para evitar vazamento de dados. Em cada etapa do fluxo (captura, transmissão, inferência e exibição) serão registrados instantes de tempo com relógios sincronizados por \ac{NTP} \cite{mills1991ntp} ou \ac{PTP} \pendente{referência do IEEE 1588}, para obter a distribuição da latência fim a fim. A acurácia e o macro-F1 obtidos nessa configuração constituirão a referência de fidelidade.
+
+\subsection{Arquitetura Proposta}
+
+A inferência (RT-DETR para detecção, ByteTrack para rastreamento e MViTv2-S para classificação de ações) será executada em servidor \ac{MEC} conectado ao núcleo da rede privativa 5G-Advanced. Os resultados serão publicados por \ac{MQTT} com quatro mecanismos de segurança: autenticação de cada mensagem, ou de lotes de mensagens, com contador ou carimbo de tempo contra reenvio; autenticação mútua dos dispositivos por \ac{TLS}; controle de acesso por papel ao \ac{DT}; e autenticação dos comandos enviados pelo professor. O \ac{DT} da sala será desenvolvido em Unity, motor predominante nos gêmeos digitais educacionais \cite{pelayo2026stem}, e contará com um canal de retorno pelo qual o professor remoto envia comandos à sala, como alertas exibidos em uma tela local.
+
+Os equipamentos previstos estão listados na Tabela~\ref{tab:equipamentos}. Todos serão cotados no projeto; a infraestrutura de rede do Inatel poderá ser declarada como contrapartida institucional, se o edital permitir.
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{Equipamentos previstos para a bancada experimental.}
+\label{tab:equipamentos}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{p{5.2cm} p{0.8cm} p{6.8cm}}
+\hline
+\rowcolor{blue!70!black}
+\color{white}\textbf{Item} &
+\color{white}\textbf{Qtd.} &
+\color{white}\textbf{Função} \\
+\hline
+Rede privativa 5G-Advanced (estação rádio-base e núcleo) & 1 & Infraestrutura de comunicação \\
+Modem/CPE 5G-Advanced compatível com a rede & 4 & Conexão das câmeras à rede \\
+Câmera IP Full HD (1920$\times$1080, H.264) & 4 & Captura multicâmera, como no conjunto de dados \\
+Servidor \ac{MEC} com \ac{GPU} & 1 & Inferência na borda da rede \\
+Servidor com \ac{GPU} para a linha de base & 1 & Reprodução da arquitetura atual \\
+Estação de trabalho com \ac{GPU} & 1 & \ac{DT} em Unity e interface do professor remoto \\
+Tela na sala de aula & 1 & Recepção dos comandos do professor \\
+Servidor de tempo (\ac{NTP}/\ac{PTP}) & 1 & Sincronização de relógios para medir latência \\
+\textit{Switch}, roteador e computador de ataque & 1 & Rede de testes isolada e injeção de ataques \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Experimentos de Segurança}
+
+Uma bancada de injeção de ataques, operando em rede de testes isolada, executará os cenários definidos no modelo de ameaças: adulteração de mensagens em trânsito, reenvio de mensagens antigas, dispositivo falso enviando dados, acesso ao \ac{DT} sem credencial ou com papel indevido e comando forjado em nome do professor. Os ataques serão aplicados sobre o vídeo do conjunto de dados reproduzido como se fosse ao vivo, de modo que nenhuma transmissão real de estudantes seja exposta. Para cada tipo de ataque serão registrados detecções, falsos positivos e falsos negativos.
+
+\subsection{Experimentos de Desempenho}
+
+As combinações entre local da inferência e modo de segurança serão executadas sob as diferentes cargas, com o mesmo conjunto de teste e as mesmas anotações manuais. Serão medidos o macro-F1 e a acurácia do estado representado no \ac{DT} em relação às anotações, a latência fim a fim, o uso de processador, \ac{GPU} e memória no servidor de borda e o tráfego na rede. Como o modelo é o mesmo no servidor e no \ac{MEC}, a perda de fidelidade medirá o que se perde no caminho até o \ac{DT}, como mensagens descartadas por falso positivo dos mecanismos de segurança, perdas e atrasos na rede.
+
+\subsection{Análise dos Dados}
+
+A latência será descrita por mediana, percentil 95 e intervalo de confiança de 95\%, e as métricas de classificação terão intervalos de confiança obtidos por \textit{bootstrap} \cite{efron1993bootstrap}. A fidelidade será analisada por teste de não inferioridade com margem de 3 pontos percentuais de macro-F1 em relação ao servidor \pendente{referência do teste de não inferioridade}. As distribuições de latência entre configurações serão comparadas por teste não paramétrico, como Kruskal-Wallis com pós-teste \pendente{referência}, e contra a linha de base por teste unilateral. O custo da segurança será expresso pela diferença entre as configurações com e sem cada mecanismo.
+
+H1 será corroborada se a configuração com \ac{MEC} e autenticação por mensagem atender aos três critérios: nenhum falso negativo nos cenários de ataque, não inferioridade do macro-F1 e latência igual ou inferior à linha de base. H2 será corroborada se apenas a configuração com autenticação por lote atender ao critério de latência.
+
+\subsection{Métricas de Avaliação}
+
+\begin{itemize}
+    \item \textbf{Segurança:} taxa de detecção, taxa de falsos positivos e falsos negativos por tipo de ataque; rejeição de acessos e de comandos não autorizados.
+    \item \textbf{Fidelidade:} acurácia e macro-F1 do estado no \ac{DT} em relação às anotações manuais.
+    \item \textbf{Latência:} tempo fim a fim entre a ação na sala e sua exibição no \ac{DT} (mediana e percentil 95).
+    \item \textbf{Custo computacional e de rede:} uso de processador, \ac{GPU} e memória no servidor de borda e tráfego na rede.
+\end{itemize}
+
+\subsection{Aspectos Éticos}
+
+O conjunto de dados utilizado foi coletado com aprovação de comitê de ética (CAAE 95261926.0.0000.5102) e consentimento dos participantes para uso em pesquisa científica e desenvolvimento de modelos \cite{gois2026engagement}. A pesquisa não prevê novas gravações; caso se mostrem necessárias, serão precedidas de submissão ao \ac{CEP} e de novo \ac{TCLE}, que informará a transmissão de dados derivados, e não do vídeo, a um professor remoto. Será verificado junto ao \ac{CEP} se a aprovação existente cobre o uso do conjunto de dados nesta pesquisa ou se é necessária emenda \pendente{confirmar com o CEP}. Em conformidade com a \ac{LGPD} \cite{lgpd2018}, a arquitetura adota minimização de dados, com apenas resultados de inferência trafegando até o \ac{DT}, controle de acesso por papel e regras de retenção e descarte. Os ataques serão executados apenas em rede isolada e sobre dados gravados, e nenhum identificador de estudante será exibido no \ac{DT}.

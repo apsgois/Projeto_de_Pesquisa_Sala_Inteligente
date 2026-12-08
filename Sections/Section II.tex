@@ -1,0 +1,19 @@
+\section{Objetivos}
+
+\subsection{Objetivo Geral}
+
+Avaliar se uma arquitetura de segurança de ponta a ponta para gêmeos digitais de salas de aula inteligentes, com inferência de comportamento estudantil em servidor de borda (\ac{MEC}) de rede privativa 5G-Advanced, assegura integridade, autenticidade e controle de acesso nos dois sentidos do fluxo (sala $\rightarrow$ professor remoto e professor remoto $\rightarrow$ sala), mantendo a perda de fidelidade em até 3 pontos percentuais de macro-F1 e a latência fim a fim igual ou inferior à da arquitetura atual baseada em servidor.
+
+\subsection{Objetivos Específicos}
+
+\begin{itemize}
+    \item Especificar o modelo de ameaças e os requisitos de segurança do fluxo entre a sala de aula, o \ac{DT} e o professor remoto, definindo os cenários de ataque considerados e os limites de fidelidade e de latência.
+
+    \item Medir a latência fim a fim e o desempenho de classificação (acurácia e macro-F1) da arquitetura atual baseada em servidor, estabelecendo a linha de base da pesquisa.
+
+    \item Implementar a arquitetura proposta, com inferência em servidor \ac{MEC} junto ao núcleo da rede 5G-Advanced, mecanismos de autenticação de mensagens (individual e por lote), de dispositivos e de comandos, controle de acesso por papel e \ac{DT} bidirecional da sala de aula desenvolvido em Unity.
+
+    \item Avaliar a eficácia dos mecanismos de segurança por meio da injeção controlada de ataques (adulteração, reenvio, falsificação de origem, acesso não autorizado e comando não autorizado), com taxa de detecção e de falsos positivos.
+
+    \item Comparar a fidelidade do estado representado no \ac{DT} e a latência fim a fim entre a arquitetura em servidor e a arquitetura com \ac{MEC}, com e sem os mecanismos de segurança e com autenticação individual ou por lote, frente aos limites definidos no primeiro objetivo específico.
+\end{itemize}

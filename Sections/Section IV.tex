@@ -1,0 +1,146 @@
+\section{Revisão Bibliográfica}\label{sec:02BibReview}
+
+Esta seção organiza a literatura em quatro eixos, do mais amplo ao mais específico: salas de aula inteligentes e reconhecimento de comportamento estudantil; gêmeos digitais e sua aplicação na educação; redes 5G-Advanced e inteligência na borda; e segurança em gêmeos digitais e em sistemas de \ac{IoT}. Ao final, a Tabela~\ref{tab:comparativa} consolida os trabalhos mais próximos e a lacuna que esta pesquisa ocupa.
+
+\subsection{Salas de Aula Inteligentes e Reconhecimento de Comportamento Estudantil}
+
+As salas de aula inteligentes combinam sensores, conectividade e \ac{IA} para captar, de forma contínua, o que acontece no ambiente de ensino. Zhang et al. \cite{zhang2024smart} classificam os sensores empregados nesses espaços e mostram que eles monitoram desde o ambiente físico até dados fisiológicos e comportamentais, usados sobretudo para acompanhar o engajamento, registrar a frequência e personalizar a aprendizagem; os mesmos autores apontam a proteção da privacidade, o custo e a otimização dos algoritmos como os desafios que acompanham essa expansão. A demanda por esse acompanhamento também aparece do lado de quem ensina: em estudo qualitativo com 410 professores brasileiros, Ferreira et al. \cite{ferreira2025teachers} identificam a necessidade de automatizar tarefas burocráticas e de compreender melhor as necessidades individuais dos estudantes, e destacam que a pesquisa sobre salas inteligentes ainda privilegia aspectos técnicos em detrimento das necessidades pedagógicas do professor.
+
+Entre as fontes de dados da sala, a visão computacional ocupa posição central, por observar a turma sem exigir que o estudante porte qualquer dispositivo. A revisão sistemática de Liu, Jiang e Jiang \cite{liu2025classroom}, conduzida sobre 80 artigos segundo o protocolo PRISMA, organiza o campo em quatro alvos de reconhecimento (ação física, engajamento, atenção e emoção), constata o predomínio do aprendizado profundo e da família YOLO e observa que a maior parte dos estudos se concentra em estudantes do ensino superior. Song et al. \cite{song2026intelligent}, ao revisar a produção de 2019 a 2025, identificam um arcabouço técnico comum centrado na detecção de objetos e propõem um \textit{benchmark} empírico para comparar os algoritmos. Abordagens recentes avançam sobre a escassez de dados anotados: Abozeid, Alrashdi e Al-Makhlasawy \cite{abozeid2026intelligent} combinam \textit{Vision Transformers} e redes prototípicas em um esquema de meta-aprendizado e atingem 91,3\% de acurácia no conjunto SCB-05 em configuração \textit{5-way 10-shot}, motivados, entre outros fatores, pelo custo e pelos problemas de privacidade de construir grandes bases anotadas em sala de aula.
+
+A análise individualizada depende ainda de saber quem está onde ao longo da aula, o que traz para a sala os algoritmos de rastreamento de múltiplos objetos. Métodos como DeepSORT \cite{wojke2017deepsort}, ByteTrack \cite{zhang2022bytetrack} e BoT-SORT \cite{aharon2022botsort} associam detecções entre quadros, e a revisão de Amosa et al. \cite{amosa2023mcmot} sistematiza a extensão desse problema para múltiplas câmeras. No contexto educacional, He et al. \cite{he2024reid} mostram que o ajuste fino de modelos de reidentificação de pessoas eleva a acurácia de 70,4\% para 79,4\% em vídeos de sala de aula, e Patidar et al. \cite{patidar2024classid} propõem o ClassID, que atribui identificadores únicos a 98\% dos estudantes de uma sessão com 95\% de acurácia. Esses avanços expõem uma tensão do campo: a mesma capacidade que torna possível a análise por estudante amplia a sensibilidade dos dados gerados. Patidar et al. \cite{patidar2024classid} reconhecem o problema e indicam privacidade diferencial e coleta restrita como próximos passos, e Song et al. \cite{song2026intelligent} alertam que a maior parte dos sistemas pode carecer de mecanismos robustos de proteção de dados.
+
+Os trabalhos anteriores da autora situam esta pesquisa nesse percurso. Lopes et al. \cite{lopes2026dataset} constroem um conjunto de dados multicâmera com 42.036 clipes de ações de estudantes do ensino superior, gravados em sala real do Inatel com quatro câmeras, e obtêm com o MViTv2-S acurácia de 74,44\% nas câmeras frontais e, na agregação em engajamento, acurácia de 83,33\% e macro-F1 de 80,42\%. Góis et al. \cite{gois2026engagement} integram esse \textit{pipeline} a uma rede privativa \ac{5G}, com as quatro câmeras transmitindo vídeo em alta definição a um servidor que processa entre 15,41 e 24 quadros por segundo e alimenta um painel de engajamento, após um teste de estabilidade de 12 horas sem desconexões. Nessa arquitetura, o vídeo atravessa a rede até o servidor que executa a inferência.
+
+As revisões consultadas convergem em dois pontos que orientam esta pesquisa. Primeiro, a implantação prática dos modelos, em servidores ou em dispositivos embarcados, aparece como desafio ainda aberto \cite{liu2025classroom}. Segundo, a privacidade é tratada como risco da coleta e do armazenamento \cite{zhang2024smart, liu2025classroom, song2026intelligent}. Nenhuma das revisões consultadas, entretanto, discute a integridade e a autenticidade das inferências quando elas deixam a sala e passam a ser consumidas a distância, questão que se torna central quando o acompanhamento é mediado por um \ac{DT}.
+
+\subsection{Gêmeos Digitais e sua Aplicação na Educação}
+
+O \ac{DT} é uma representação virtual de um ativo físico mantida sincronizada com ele por meio de dados. Tao et al. \cite{tao2019industry} registram a origem e a consolidação do conceito na manufatura, e Boschert, Heinrich e Rosen \cite{boschert2018next} o descrevem como a descrição física e funcional de um sistema acompanhada de todos os seus dados operacionais. Fuller et al. \cite{fuller2020dt} precisam a definição ao caracterizá-lo como a integração de dados entre o físico e o virtual em qualquer das duas direções, enquanto Rasheed, San e Kvamsdal \cite{rasheed2020dt} registram a variedade de termos usados para fenômenos próximos, como \textit{device shadow}, \textit{mirrored system} e \textit{avatar}.
+
+Essa variedade terminológica tem consequência prática, e a distinção de Kritzinger et al. \cite{kritzinger2018dt} serve de critério para esta pesquisa. Os autores separam o modelo digital, em que não há troca automática de dados entre o físico e o virtual; a sombra digital, em que os dados fluem automaticamente apenas do físico para o virtual; e o gêmeo digital, em que o fluxo é automático nos dois sentidos. Sua revisão mostra ainda que a literatura sobre o estágio mais integrado é escassa em comparação com a dedicada a modelos e sombras \cite{kritzinger2018dt}. Uma representação da sala que apenas exibe ao professor o comportamento da turma corresponde, por esse critério, a uma sombra digital; o canal de retorno do professor para a sala, previsto nesta pesquisa, é o que a caracteriza como gêmeo.
+
+A qualidade dessa representação depende dos dados que a alimentam. Ouedraogo et al. \cite{ouedraogo2025dtdm} identificam heterogeneidade, garantia de qualidade, escalabilidade, segurança e interoperabilidade como os problemas centrais da gestão de dados em gêmeos digitais e apontam a rastreabilidade e a proveniência dos dados como condições para a integridade das decisões tomadas a partir deles.
+
+Na educação, os gêmeos digitais começam a ser sistematizados. A revisão de Pelayo-González et al. \cite{pelayo2026stem} sobre o ensino de STEM no ensino superior encontra fluxo bidirecional de dados em 63,6\% das implementações analisadas, sincronização feita sobretudo por protocolos como \ac{MQTT} e \ac{AMQP} integrados a motores como o Unity3D, e lacunas que incluem a ausência de padrões de interoperabilidade e de análises de custo-benefício. Os gêmeos digitais descritos nessa revisão, porém, replicam equipamentos e laboratórios, e não o comportamento dos estudantes em sala. O trabalho mais próximo do objeto desta pesquisa é o de Ahuja et al. \cite{ahuja2021classroom}, discutido na Seção~\ref{sec:posicionamento}, que constrói um \ac{DT} tridimensional da sala de aula a partir de visão computacional.
+
+A síntese dos dois eixos delimita o ponto de partida desta pesquisa: o reconhecimento de comportamento estudantil já alcança desempenho utilizável em sala real \cite{lopes2026dataset, gois2026engagement}, e o \ac{DT} oferece o meio para levar esse resultado a um professor fora da sala \cite{fuller2020dt, pelayo2026stem}. O que a literatura consultada ainda não trata é a confiabilidade desse elo, isto é, a garantia de que o estado exibido no gêmeo corresponde ao que de fato ocorreu na sala e não foi alterado no caminho.
+
+\subsection{Redes 5G-Advanced e Inteligência na Borda}
+
+O \ac{3GPP} inaugura o 5G-Advanced na Release 18, primeira etapa de uma evolução que reúne itens de estudo e de trabalho voltados ao aumento de desempenho e a novos casos de uso, entre eles a aplicação de \ac{IA} à interface de rádio, a eficiência energética da rede e o suporte a aplicações de realidade estendida \cite{lin2022rel18}. A Release 19 dá continuidade a esse processo com foco nas necessidades de implantação comercial e assume explicitamente o papel de ponte para o \ac{6G}, incorporando os primeiros estudos do \ac{3GPP} sobre a próxima geração \cite{lin2025rel19}. Chen et al. \cite{chen2023advanced} situam o 5G-Advanced nesse mesmo percurso, como a fase que consolida as capacidades do \ac{5G} e antecipa tecnologias do \ac{6G}. Para esta pesquisa, o 5G-Advanced representa a geração de rede efetivamente disponível em ambientes privativos, sobre a qual o fluxo entre a sala, o \ac{DT} e o professor é avaliado, enquanto o \ac{6G} permanece como horizonte de evolução.
+
+A outra metade da arquitetura é a execução dos modelos de aprendizado profundo próximo à fonte dos dados. Zhou et al. \cite{zhou2019edge} organizam a inteligência na borda em seis níveis, da inteligência inteiramente em nuvem à inferência e ao treinamento integralmente nos dispositivos, de acordo com a quantidade de dados descarregados e a distância que esses dados percorrem. Entre as técnicas que tornam a inferência na borda viável, os autores destacam o particionamento do modelo, em que a parte de maior custo computacional é transferida do dispositivo para um servidor de borda, solução que envolve compromissos entre latência, energia e privacidade \cite{zhou2019edge}. Wang et al. \cite{wang2020edge} acrescentam que manter os dados brutos no próprio dispositivo ou na borda, e não na nuvem, reforça a proteção da privacidade do usuário. A compressão dos modelos completa esse quadro: Jacob et al. \cite{jacob2018quant} propõem um esquema de quantização que permite inferência apenas com aritmética inteira e um procedimento de treinamento que preserva a acurácia após a quantização.
+
+Essa literatura fundamenta a configuração avaliada nesta pesquisa. A inferência em servidor \ac{MEC} conectado ao núcleo da rede privativa corresponde aos níveis de inteligência na borda descritos por Zhou et al. \cite{zhou2019edge}, nos quais o processamento é deslocado para um servidor próximo à fonte dos dados, e se contrapõe à arquitetura dos trabalhos anteriores da autora \cite{gois2026engagement}, em que a inferência é executada em servidor. A execução integral junto à câmera, que corresponde aos níveis mais altos da mesma classificação, permanece como trabalho futuro. O deslocamento da inferência, contudo, tem uma consequência que a literatura de inteligência na borda trata como questão de privacidade \cite{zhou2019edge, wang2020edge}, mas pouco discute como questão de integridade: o dado que chega ao \ac{DT} passa a ser o resultado já processado, e não mais o vídeo que o servidor analisa diretamente.
+
+\subsection{Segurança em Gêmeos Digitais e em Sistemas IoT}
+
+A segurança dos gêmeos digitais ainda é tratada como área em estágio inicial. Mun et al. \cite{mun2025dtsec} observam que o \ac{DT}, por integrar \ac{IA}, computação de borda e \ac{IoT}, não apenas introduz novas falhas de segurança como herda as vulnerabilidades das tecnologias que incorpora; ao examinar as ameaças por camada funcional, os autores listam a adulteração de dados (\textit{data tampering}) entre os ataques da etapa de aquisição e associam a cada ameaça requisitos funcionais de segurança derivados da norma \textit{Common Criteria}. Jeremiah et al. \cite{jeremiah2024dt} sistematizam as ameaças por camada arquitetural e por domínio de aplicação e registram cenários em que o atacante falsifica sensores do gêmeo ou adultera componentes físicos acessíveis. Nenhuma das duas revisões inclui a educação entre os domínios de aplicação analisados.
+
+Quando se pergunta se a própria rede móvel resolve o problema, a resposta das especificações é parcial. A arquitetura de segurança proposta para o \ac{5G} por Arfaoui et al. \cite{arfaoui2018} estende os conceitos das gerações anteriores para um ambiente de fatiamento de rede, virtualização e grande número de dispositivos \ac{IoT}. A análise da \ac{ENISA} sobre as especificações de segurança do \ac{3GPP} \cite{enisa2021}, no entanto, mostra que parte dos controles é opcional ou deixa margem de interpretação a fornecedores e operadoras: a proteção de integridade do plano de usuário, introduzida no \ac{5G}, é considerada uma operação de alto custo, nem todos os dispositivos conseguem sustentá-la sempre ou em qualquer taxa, e pode faltar em cenários não autônomos com equipamentos legados. Além disso, essas proteções se aplicam ao enlace entre o terminal e a rede; o caminho de aplicação entre o servidor de borda, o \ac{DT} e o professor fica fora do escopo das especificações analisadas \cite{enisa2021}.
+
+Esse caminho de aplicação costuma usar protocolos de mensagens de \ac{IoT}, cujos problemas de segurança estão documentados. Ferrag et al. \cite{ferrag2017auth} identificam, nos protocolos de autenticação para \ac{IoT}, cinco ataques recorrentes: homem no meio, personificação, falsificação, reenvio (\textit{replay}) e Sybil. Sobre o \ac{MQTT}, protocolo usado na sincronização da maioria dos gêmeos digitais educacionais \cite{pelayo2026stem}, Di Paolo, Bassetti e Spognardi \cite{dipaolo2023mqtt} lembram que ele foi concebido sem preocupação de segurança, para redes privadas da indústria de petróleo e gás, e encontram bibliotecas de \textit{brokers} e clientes que não seguem integralmente o padrão, deixando margem para exploração. O MPInspector \cite{wang2021mpinspector} verifica formalmente implementações de \ac{MQTT}, \ac{CoAP} e \ac{AMQP} em nove plataformas de \ac{IoT} e identifica 252 violações de propriedades de segurança, a partir das quais deriva onze tipos de ataque. A arquitetura de confiança zero do \ac{NIST} \cite{rose2020zta} oferece o princípio que orienta a resposta a esse cenário: nenhum dispositivo ou fluxo é considerado confiável pela posição que ocupa na rede, e cada acesso deve ser autenticado e autorizado.
+
+No caso de dados de estudantes, a exigência é também legal. A \ac{LGPD} \cite{lgpd2018} obriga os agentes de tratamento a adotar medidas de segurança aptas a proteger os dados pessoais de acessos não autorizados e de situações de ``destruição, perda, alteração, comunicação ou qualquer forma de tratamento inadequado ou ilícito'' (art.~46), classifica o dado biométrico vinculado a uma pessoa como dado sensível (art.~5º, II) e impõe ao tratamento de dados de crianças e adolescentes o critério do melhor interesse e, no caso de crianças, o consentimento específico de um dos pais ou responsável (art.~14). A integridade, portanto, não é apenas requisito técnico: a alteração indevida de dados pessoais está entre as situações que a lei manda prevenir.
+
+No campo específico da educação, a revisão de Ali et al. \cite{ali2025cyber} reconhece que a digitalização introduz riscos à confidencialidade, à integridade e à disponibilidade dos dados estudantis, mas trata o aprendizado profundo e a visão computacional sobretudo como instrumentos de segurança, aplicados à vigilância, à detecção de ameaças e ao controle de acesso, inclusive integrados a gêmeos digitais de prédios escolares. Nessa perspectiva, a visão computacional protege a instituição; a proteção das próprias inferências produzidas por esses sistemas não é o foco.
+
+\subsection{Tabela Comparativa Consolidada}\label{sec:posicionamento}
+
+Os trabalhos mais próximos desta pesquisa avançam, cada um, sobre parte do problema. Ahuja et al. \cite{ahuja2021classroom} constroem um \ac{DT} tridimensional da sala de aula a partir de visão computacional, estimam a direção do olhar de toda a turma sem instrumentar os ocupantes e o avaliam em salas reais ao longo de um semestre; tratam a privacidade descartando os quadros de vídeo logo após o processamento e armazenando apenas dados derivados. Abdelaziz et al. \cite{abdelaziz2024learner} propõem um \ac{DT} do estudante processado em computação em névoa, argumentando que manter os dados próximos da origem reduz riscos de transferência. Patidar et al. \cite{patidar2024classid} atribuem comportamentos a estudantes individuais sem dados identificáveis. Os trabalhos anteriores da autora \cite{lopes2026dataset, gois2026engagement} validam o reconhecimento de ações e sua transmissão por rede privativa \ac{5G} em sala real. Em todos esses casos, a proteção oferecida é a da privacidade, entendida como redução do dado bruto que circula ou é armazenado; nenhum deles verifica se o dado derivado que chega à representação virtual, ou o comando que volta à sala, é íntegro e autêntico.
+
+As revisões de segurança percorrem o caminho inverso: descrevem as ameaças à integridade em gêmeos digitais sem aplicação à educação \cite{mun2025dtsec, jeremiah2024dt}, mostram que a integridade oferecida pela rede móvel é opcional e restrita ao enlace \cite{enisa2021}, e tratam a segurança na educação a partir da visão computacional como ferramenta, e não como fluxo a proteger \cite{ali2025cyber}. A Tabela~\ref{tab:comparativa} sintetiza essas posições.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+
+\begin{xltabular}{\textwidth}{
+    >{\raggedright\arraybackslash}p{0.12\textwidth}
+    >{\raggedright\arraybackslash}X
+    >{\raggedright\arraybackslash}X
+    >{\raggedright\arraybackslash}X
+}
+
+\caption{Comparação dos trabalhos relacionados e lacunas identificadas.}
+\label{tab:comparativa}\\
+
+\toprule
+\rowcolor{blue!70!black}
+\color{white}\textbf{Referência} &
+\color{white}\textbf{Contribuição} &
+\color{white}\textbf{Aderência} &
+\color{white}\textbf{Lacuna Identificada} \\
+\midrule
+\endfirsthead
+
+\multicolumn{4}{c}{\tablename~\thetable{} -- continuação da página anterior}\\[2pt]
+\toprule
+\rowcolor{blue!70!black}
+\color{white}\textbf{Referência} &
+\color{white}\textbf{Contribuição} &
+\color{white}\textbf{Aderência} &
+\color{white}\textbf{Lacuna Identificada} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+\cite{ahuja2021classroom} &
+\ac{DT} tridimensional da sala com estimativa de olhar de toda a turma, avaliado em salas reais por um semestre &
+\ac{DT} da sala alimentado por visão computacional; uso de dados derivados em vez de vídeo &
+Sem verificação de integridade e autenticidade dos dados derivados; sem canal de retorno; sem rede móvel \\
+\midrule
+
+\cite{abdelaziz2024learner} &
+\ac{DT} do estudante com \textit{analytics} em névoa e modelo de linguagem &
+Processamento próximo à origem para reduzir latência e riscos de transferência &
+Dados de aprendizagem, e não comportamento observado em sala; mecanismos de segurança não avaliados; \textit{preprint} \\
+\midrule
+
+\cite{patidar2024classid} &
+Atribuição de comportamento individual sem dados identificáveis, em 15 sessões e 3 cursos &
+Análise por estudante com preocupação de privacidade &
+Sem \ac{DT}; proteção do fluxo de dados não tratada \\
+\midrule
+
+\cite{lopes2026dataset, gois2026engagement} &
+Conjunto de dados multicâmera com 42.036 clipes; reconhecimento de ações sobre rede privativa \ac{5G} validado por 12 horas &
+Mesma sala, mesmos dados e mesmos modelos &
+Inferência em servidor; vídeo atravessa a rede; segurança do fluxo e \ac{DT} não tratados \\
+\midrule
+
+\cite{mun2025dtsec, jeremiah2024dt} &
+Revisões de ameaças e requisitos de segurança em \ac{DT} por camada arquitetural &
+Adulteração de dados como ameaça central &
+Sem aplicação à educação; sem avaliação experimental do custo da proteção \\
+\midrule
+
+\cite{enisa2021} &
+Análise dos controles de segurança das especificações \ac{3GPP} para o \ac{5G} &
+Integridade como requisito da rede &
+Integridade do plano de usuário opcional e restrita ao enlace terminal--rede \\
+\midrule
+
+\cite{ali2025cyber} &
+Revisão sobre aprendizado profundo e visão computacional para cibersegurança na educação &
+Riscos à integridade de dados estudantis &
+Visão computacional como ferramenta de segurança, e não as inferências como dado a proteger \\
+\midrule
+
+\textbf{Proposta} &
+Arquitetura de segurança de ponta a ponta para \ac{DT} bidirecional da sala, com inferência em \ac{MEC} sobre 5G-Advanced &
+--- &
+Mede o custo da integridade, autenticidade e controle de acesso em latência e fidelidade, em sala real \\
+
+\end{xltabular}
+\endgroup
+
+\subsection{Contribuição da Proposta para o Estado da Arte}
+
+A lacuna que esta pesquisa ocupa resulta do cruzamento entre as duas frentes descritas: os trabalhos de sala de aula e de \ac{DT} educacional protegem a privacidade, mas não a integridade, e os trabalhos de segurança descrevem as ameaças à integridade, mas não na educação. Na literatura consultada, nenhum trabalho reúne inferência de comportamento estudantil na borda, \ac{DT} bidirecional da sala e avaliação experimental do custo da proteção desse fluxo.
+
+A contribuição esperada consiste em avaliar, em uma sala de aula real conectada por rede privativa 5G-Advanced, se mecanismos de integridade, autenticidade e controle de acesso aplicados nos dois sentidos do fluxo entre a sala e o \ac{DT} preservam a fidelidade da representação e a latência do acompanhamento remoto, e quanto custam quando aplicados por mensagem ou por lote. \pendente{adicionar correlatos ainda ausentes: capítulo Springer sobre análise de comportamento em sala na borda e DeepClassRooms}
